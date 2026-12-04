@@ -11,7 +11,7 @@
   <body>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+        <canvas id="unity-canvas" width="1280" height="800" tabindex="-1"></canvas>
         <div id="unity-loading-container">
           <div id="unity-loading-bar">
             <div id="unity-logo"></div>
@@ -71,9 +71,9 @@
         // explicitly point to the element tree root that is displayed in fullscreen mode.
         fullscreenElementID: "unity-fullscreen-container",
 
-        companyName: "DefaultCompany",
+        companyName: "SirCarol",
         productName: "PolyverseGame",
-        productVersion: "0.1.0",
+        productVersion: "0.2.0",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -116,8 +116,8 @@
 
       } else {
         // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "960px";
-        fullscreenContainer.style.height = "600px";
+        fullscreenContainer.style.width = "1280px";
+        fullscreenContainer.style.height = "800px";
       }
 
 

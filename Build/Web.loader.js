@@ -50,7 +50,7 @@ function createUnityInstance(canvas, config, onProgress = () => { }) {
       preserveDrawingBuffer: false,
       powerPreference: 2,
     },
-    wasmFileSize: 102463324,
+    wasmFileSize: 102414123,
     cacheControl: function (url) {
       const isCacheable = (
         url == Module.dataUrl

@@ -2,6 +2,10 @@
   <assembly fullname="PolyVerse.Bootstrap, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
     <type fullname="PolyVerse.Bootstrap.StandaloneRoomPreviewHost" preserve="all" />
   </assembly>
+  <assembly fullname="PolyVerse.CampusMap, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <type fullname="PolyVerse.CampusMap.FSchoolAdmissionCatalogSO" preserve="all" />
+    <type fullname="PolyVerse.CampusMap.FSchoolSpecializationEntry" preserve="nothing" serialized="true" />
+  </assembly>
   <assembly fullname="Unity.Addressables, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null" preserve="all">
     <type fullname="UnityEngine.AddressableAssets.Addressables" preserve="all" />
   </assembly>
@@ -16,7 +20,6 @@
     <type fullname="UnityEngine.GameObject" preserve="all" />
     <type fullname="UnityEngine.LightmapSettings" preserve="all" />
     <type fullname="UnityEngine.Material" preserve="all" />
-    <type fullname="UnityEngine.MonoBehaviour" preserve="all" />
     <type fullname="UnityEngine.Object" preserve="all" />
     <type fullname="UnityEngine.RenderSettings" preserve="all" />
     <type fullname="UnityEngine.Shader" preserve="all" />
