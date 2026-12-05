@@ -15,6 +15,7 @@
         <canvas id="unity-canvas" tabindex="-1"></canvas>
         <div id="unity-loading-container">
           <div id="unity-loading-card">
+            <img id="unity-loading-logo" src="TemplateData/fpt-polytechnic-logo.png" alt="FPT Polytechnic" draggable="false">
             <div id="unity-loading-title">PolyverseGame</div>
             <div id="unity-progress-bar-empty">
               <div id="unity-progress-bar-full"></div>
@@ -122,15 +123,15 @@
         }
 
         const buildUrl = "Build";
-        const loaderUrl = buildUrl + "/33f209682458f2ff650cbc451ccd04d1.loader.js";
+        const loaderUrl = buildUrl + "/397e2287ffae915a968fb126e9765f58.loader.js";
         const rawDpr = window.devicePixelRatio || 1;
         const cappedDpr = Math.min(rawDpr, isMobile ? 1.5 : 2.0);
 
         const config = {
           arguments: [],
-          dataUrl: buildUrl + "/01bd6cbf5ee49165d4905006de97da33.data",
+          dataUrl: buildUrl + "/35a8648ad6f370ca68bbc801e73d9924.data",
           frameworkUrl: buildUrl + "/68e03ec6159eaac275856be77d7676c2.framework.js",
-          codeUrl: buildUrl + "/88fa9c328feb45d0e1e8dbe2f6e380df.wasm",
+          codeUrl: buildUrl + "/71a7d087c52a08230a88a60d8f1a2f44.wasm",
           streamingAssetsUrl: "StreamingAssets",
           fullscreenElementID: "unity-fullscreen-container",
           companyName: "SirCarol",
