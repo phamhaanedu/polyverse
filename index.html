@@ -1,150 +1,190 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="vi">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | PolyverseGame</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>PolyverseGame</title>
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
-    <div id="unity-container" class="unity-desktop">
+    <div id="unity-container">
       <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="1280" height="800" tabindex="-1"></canvas>
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
         <div id="unity-loading-container">
-          <div id="unity-loading-bar">
-            <div id="unity-logo"></div>
+          <div id="unity-loading-card">
+            <div id="unity-loading-title">PolyverseGame</div>
             <div id="unity-progress-bar-empty">
               <div id="unity-progress-bar-full"></div>
             </div>
+            <div id="unity-loading-percent">Đang tải dữ liệu... 0%</div>
           </div>
         </div>
+        <button id="unity-fullscreen-button" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">&#x26F6;</button>
       </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">PolyverseGame</div>
-      </div>
+      <div id="unity-warning"></div>
     </div>
     <script>
-      let canvas = document.querySelector("#unity-canvas");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
-
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
-
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/Web.data",
-        frameworkUrl: buildUrl + "/Web.framework.js",
-        codeUrl: buildUrl + "/Web.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-
-        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
-        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
-        // explicitly point to the element tree root that is displayed in fullscreen mode.
-        fullscreenElementID: "unity-fullscreen-container",
-
-        companyName: "SirCarol",
-        productName: "PolyverseGame",
-        productVersion: "0.2.1",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
-      } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "1280px";
-        fullscreenContainer.style.height = "800px";
-      }
-
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
+      (function () {
+        const canvas = document.querySelector("#unity-canvas");
+        const fullscreenContainer = document.querySelector("#unity-fullscreen-container");
         const loadingContainer = document.querySelector("#unity-loading-container");
         const progressBarFull = document.querySelector("#unity-progress-bar-full");
+        const progressPercent = document.querySelector("#unity-loading-percent");
+        const fullscreenBtn = document.querySelector("#unity-fullscreen-button");
 
-        createUnityInstance(canvas, config, (progress) => {
-          if (progress < 1) {
-            loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%";
-          } else {
-            loadingContainer.style.display = "none";
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        const isMobile = isIOS || /Android|Mobile|Tablet/i.test(ua);
+
+        // Hide HTML5 fullscreen button on iPhone where WebKit blocks non-video requestFullscreen
+        if (isIOS && !document.fullscreenEnabled && !document.webkitFullscreenEnabled) {
+          fullscreenBtn.style.display = "none";
+        }
+
+        function syncViewportSize() {
+          const vv = window.visualViewport;
+          const w = Math.round(vv ? vv.width : window.innerWidth);
+          const h = Math.round(vv ? vv.height : window.innerHeight);
+          fullscreenContainer.style.width = w + "px";
+          fullscreenContainer.style.height = h + "px";
+        }
+
+        syncViewportSize();
+        window.addEventListener("resize", syncViewportSize);
+        window.addEventListener("orientationchange", syncViewportSize);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", syncViewportSize);
+        }
+
+        function unityShowBanner(msg, type) {
+          const warningBanner = document.querySelector("#unity-warning");
+          function updateBannerVisibility() {
+            warningBanner.style.display = warningBanner.children.length ? "block" : "none";
           }
-        }).then((unityInstance) => {
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
+          const div = document.createElement("div");
+          div.textContent = msg;
+          warningBanner.appendChild(div);
+          if (type === "error") {
+            div.style.cssText = "background:#d63031;color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:6px;";
+          } else {
+            if (type === "warning") {
+              div.style.cssText = "background:#f6b93b;color:#1a1d36;padding:8px 12px;border-radius:8px;margin-bottom:6px;";
+            }
+            setTimeout(function () {
+              if (div.parentNode === warningBanner) {
+                warningBanner.removeChild(div);
+                updateBannerVisibility();
+              }
+            }, 5000);
+          }
+          updateBannerVisibility();
+        }
 
-              }).catch((message) => {
-                alert(message);
-              });
+        function tryRecoverStaleIndexedDbAndReload(errText) {
+          const recoveryKey = "pv_webgl_idb_recovered_v1";
+          try {
+            if (sessionStorage.getItem(recoveryKey) === "1") {
+              return false;
+            }
+            if (!/RangeError|Maximum call stack|QuotaExceeded|corrupt|memory|RuntimeError/i.test(errText)) {
+              return false;
+            }
+            sessionStorage.setItem(recoveryKey, "1");
+          } catch (_) {
+            return false;
+          }
+
+          progressPercent.textContent = "Đang làm mới bộ nhớ đệm trình duyệt...";
+          if (window.indexedDB && typeof window.indexedDB.deleteDatabase === "function") {
+            try {
+              const req = window.indexedDB.deleteDatabase("UnityCache");
+              let reloaded = false;
+              const finishReload = function () {
+                if (reloaded) return;
+                reloaded = true;
+                const url = new URL(window.location.href);
+                url.searchParams.set("v", String(Date.now()));
+                window.location.replace(url.toString());
+              };
+              req.onsuccess = finishReload;
+              req.onerror = finishReload;
+              req.onblocked = finishReload;
+              setTimeout(finishReload, 1200);
+              return true;
+            } catch (_) {
+              // Fall through to standard banner
+            }
+          }
+          return false;
+        }
+
+        const buildUrl = "Build";
+        const loaderUrl = buildUrl + "/de42d575895d8483e0e37fe9e433b517.loader.js";
+        const rawDpr = window.devicePixelRatio || 1;
+        const cappedDpr = Math.min(rawDpr, isMobile ? 1.5 : 2.0);
+
+        const config = {
+          arguments: [],
+          dataUrl: buildUrl + "/ec3513a8c04ae22a9a1c432deb4f25ca.data",
+          frameworkUrl: buildUrl + "/68e03ec6159eaac275856be77d7676c2.framework.js",
+          codeUrl: buildUrl + "/8d304b45a1912d07a4b22dfc6bcccd9a.wasm",
+          streamingAssetsUrl: "StreamingAssets",
+          fullscreenElementID: "unity-fullscreen-container",
+          companyName: "SirCarol",
+          productName: "PolyverseGame",
+          productVersion: "0.2.2",
+          showBanner: unityShowBanner,
+          matchWebGLToCanvasSize: true,
+          devicePixelRatio: cappedDpr
+        };
+
+        loadingContainer.style.display = "flex";
+
+        const script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            const pct = Math.min(100, Math.round(progress * 100));
+            progressBarFull.style.width = pct + "%";
+            if (progress < 0.89) {
+              progressPercent.textContent = "Đang tải dữ liệu... " + pct + "%";
+            } else {
+              progressPercent.textContent = "Đang khởi tạo thế giới 3D... " + pct + "%";
+            }
+            if (progress >= 1) {
+              loadingContainer.style.display = "none";
+            }
+          }).then(function (unityInstance) {
+            loadingContainer.style.display = "none";
+            try {
+              sessionStorage.removeItem("pv_webgl_idb_recovered_v1");
+            } catch (_) {}
+            fullscreenBtn.onclick = function () {
+              if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) {
+                  document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                  document.webkitExitFullscreen();
+                }
+              } else {
+                unityInstance.SetFullscreen(1);
+              }
             };
-
-      document.body.appendChild(script);
-
+          }).catch(function (message) {
+            const errStr = String(message || "");
+            if (!tryRecoverStaleIndexedDbAndReload(errStr)) {
+              unityShowBanner(errStr, "error");
+            }
+          });
+        };
+        script.onerror = function () {
+          unityShowBanner("Không thể tải trình khởi chạy WebGL (" + loaderUrl + "). Vui lòng tải lại trang.", "error");
+        };
+        document.body.appendChild(script);
+      })();
     </script>
   </body>
 </html>
