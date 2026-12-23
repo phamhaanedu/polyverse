@@ -40,6 +40,7 @@
     <type fullname="PolyVerse.CampusMap.CampusNpc02DeadlineActor" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusNpc02StationController" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusNpc02TechOutfitController" preserve="all" />
+    <type fullname="PolyVerse.CampusMap.CampusPickleballCourtTrigger" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusPlayerOutfitSwitcher" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusPolyBarTeaQuestController" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusPolyPassStudioBoothController" preserve="all" />
@@ -121,14 +122,7 @@
     <type fullname="Unity.Cinemachine.LensSettings/PhysicalSettings" preserve="nothing" serialized="true" />
     <type fullname="Unity.Cinemachine.PrioritySettings" preserve="nothing" serialized="true" />
   </assembly>
-  <assembly fullname="Unity.RenderPipelines.Core.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-    <type fullname="UnityEngine.Rendering.Volume" preserve="all" />
-    <type fullname="UnityEngine.Rendering.VolumeProfile" preserve="all" />
-    <type fullname="UnityEngine.Rendering.ClampedFloatParameter" preserve="nothing" serialized="true" />
-    <type fullname="UnityEngine.Rendering.TextureParameter" preserve="nothing" serialized="true" />
-  </assembly>
   <assembly fullname="Unity.RenderPipelines.Universal.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-    <type fullname="UnityEngine.Rendering.Universal.ColorLookup" preserve="all" />
     <type fullname="UnityEngine.Rendering.Universal.UniversalAdditionalCameraData" preserve="all" />
     <type fullname="UnityEngine.Rendering.Universal.UniversalAdditionalLightData" preserve="all" />
     <type fullname="UnityEngine.Rendering.Universal.TemporalAA/Settings" preserve="nothing" serialized="true" />
