@@ -14,6 +14,7 @@
     <type fullname="PolyVerse.CampusMap.CampusClassroomCalloutOverlay" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusClassroomCrowdConfigSO" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusClassroomCrowdDirector" preserve="all" />
+    <type fullname="PolyVerse.CampusMap.CampusClassroomFurniturePoolDirector" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusClassroomQuizCatalogSO" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusClassroomQuizCourseSO" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusCodeNpcActor" preserve="all" />
@@ -25,6 +26,7 @@
     <type fullname="PolyVerse.CampusMap.CampusGrandEventsHubController" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusGuardPostActor" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusHappyBeeVipOutfitController" preserve="all" />
+    <type fullname="PolyVerse.CampusMap.CampusHospitalityStagePropsRig" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusInteractiveDoor" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusIntroSequenceController" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusKhanhVyMentorNpcActor" preserve="all" />
@@ -54,6 +56,7 @@
     <type fullname="PolyVerse.CampusMap.CampusVovinamNpc03MinigameController" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusVovinamNpc03MinigameStageRig" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusVovinamOutdoorDojoController" preserve="all" />
+    <type fullname="PolyVerse.CampusMap.ClassroomFurnitureKitInstance" preserve="all" />
     <type fullname="PolyVerse.CampusMap.ClassroomSeatedStudentActor" preserve="all" />
     <type fullname="PolyVerse.CampusMap.ClassroomTeacherActor" preserve="all" />
     <type fullname="PolyVerse.CampusMap.FSchoolAdmissionCatalogSO" preserve="all" />
@@ -85,6 +88,7 @@
     <type fullname="PolyVerse.CampusMap.CampusVovinamDojoConfig" preserve="nothing" serialized="true" />
     <type fullname="PolyVerse.CampusMap.CampusVovinamRouteWaypoint" preserve="nothing" serialized="true" />
     <type fullname="PolyVerse.CampusMap.CampusVovinamSquadConfig" preserve="nothing" serialized="true" />
+    <type fullname="PolyVerse.CampusMap.ClassroomFurnitureRoomSlot" preserve="nothing" serialized="true" />
     <type fullname="PolyVerse.CampusMap.SecondaryBuildingCutawayBinding" preserve="nothing" serialized="true" />
     <type fullname="PolyVerse.CampusMap.VisitorGuardSegmentBinding" preserve="nothing" serialized="true" />
   </assembly>
