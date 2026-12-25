@@ -56,6 +56,7 @@
     <type fullname="PolyVerse.CampusMap.CampusVovinamNpc03MinigameController" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusVovinamNpc03MinigameStageRig" preserve="all" />
     <type fullname="PolyVerse.CampusMap.CampusVovinamOutdoorDojoController" preserve="all" />
+    <type fullname="PolyVerse.CampusMap.CaoDangAdmissionCatalogSO" preserve="all" />
     <type fullname="PolyVerse.CampusMap.ClassroomFurnitureKitInstance" preserve="all" />
     <type fullname="PolyVerse.CampusMap.ClassroomSeatedStudentActor" preserve="all" />
     <type fullname="PolyVerse.CampusMap.ClassroomTeacherActor" preserve="all" />
@@ -68,6 +69,7 @@
     <type fullname="PolyVerse.CampusMap.Sec02FoundersArchiveVisualController" preserve="all" />
     <type fullname="PolyVerse.CampusMap.VisitorGuardBoundarySystem" preserve="all" />
     <type fullname="PolyVerse.CampusMap.FSchoolSpecializationEntry" preserve="nothing" serialized="true" />
+    <type fullname="PolyVerse.CampusMap.CaoDangMajorGroupEntry" preserve="nothing" serialized="true" />
     <type fullname="PolyVerse.CampusMap.CampusAdmissionStaffWaypoint" preserve="nothing" serialized="true" />
     <type fullname="PolyVerse.CampusMap.CampusClassroomCrowdConfig" preserve="nothing" serialized="true" />
     <type fullname="PolyVerse.CampusMap.CampusClassroomRoomBinding" preserve="nothing" serialized="true" />
